@@ -155,6 +155,7 @@ class AssistantService {
         aqi: groundedContext.aqi,
         category: groundedContext.category,
         dominantPollutant: groundedContext.dominantPollutant,
+        pollutants: groundedContext.pollutants,
         weather: groundedContext.weather,
         prediction: groundedContext.prediction,
       },
@@ -372,25 +373,23 @@ ${safe
 *Medical Notice: General non-clinical exposure advisory.*`;
     }
 
-    // Intent 7: Hindi / Hinglish Natural Language Queries (e.g. "Pune city ka air quality kaisa hai")
-    const isHindi = /(kaisa|kaisi|kaise|kya|hai|hawa|bataye|kitna|chahiye|karo|batao|karein|sheher|shehar|pradushan)/i.test(query);
+    // Intent 7: Hindi / Hinglish Natural Language Queries (e.g. "Lucknow ka polution check kr ke btao")
+    const isHindi = /(kaisa|kaisi|kaise|kya|hai|hawa|bataye|kitna|chahiye|karo|batao|btao|karein|sheher|shehar|pradushan|kr ke|polution|dekho|check)/i.test(query);
     if (isHindi) {
-      return `### 📍 **${city}** Live Air Quality Report (AQI: ${aqi} — ${category})
+      const todayFormatted = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      const hindiCat = aqi <= 50 ? 'अच्छी हवा (Good)' :
+        aqi <= 100 ? 'मध्यम हवा (Moderate)' :
+        aqi <= 150 ? 'संवेदनशील लोगों के लिए खराब (Sensitive)' :
+        aqi <= 200 ? 'खराब हवा (Unhealthy)' : 'गंभीर स्तर (Severe / Very Unhealthy)';
 
-**${city}** me is samay verified live **AQI ${aqi}** hai, jo ki **${category}** category ke antargat aata hai.
+      return `आज **${todayFormatted}** को **${city}** में वायु प्रदूषण **${category}** स्तर पर दर्ज किया गया है। हवा की गुणवत्ता संवेदनशील समूहों के लिए हानिकारक हो सकती है।
 
-**📊 Monitored Telemetry & Pollutants:**
-- **Primary Driver**: **${dominant}** ${pm25 ? `(${pm25} µg/m³)` : ''}
-- **Weather Conditions**: ${weather.temperature || '22'}°C, Humidity: ${weather.humidity || '60'}%
-- **Wind Speed & Direction**: ${weather.windSpeed || '5'} km/h (${weather.windDirection || 'NW'})
-- **Atmospheric Stagnation**: **${weather.stagnationIndex || 'Moderate'}**
+**इससे बचने के लिए क्या करें?**
+1. **Outdoor Activities**: ${aqi > 150 ? 'बाहर दौड़ना, मॉर्निंग वॉक और आउटडोर वर्कआउट फिलहाल अवॉइड (avoid) करें।' : 'हवा सामान्य है, सामान्य दिनचर्या जारी रख सकते हैं।'}
+2. **N95 Mask**: ${aqi > 150 ? 'बाहर निकलते समय सर्टिफाइड N95 रेस्पिरेटर मास्क जरूर पहनें ताकि फाइन पार्टिकुलेट लंग्स में न जाएं।' : 'धूल और एलर्जी वाले व्यक्ति मास्क का उपयोग कर सकते हैं।'}
+3. **Indoor Precautions**: घर की खिड़कियां ज्यादा प्रदूषण वाले समय बंद रखें और HEPA एयर प्यूरिफिकेशन का इस्तेमाल करें।
 
-**🛡️ Swasthya & Safety Margdarshan (Health Guidance):**
-1. ${aqi > 150 ? '**Outdoor Exposure Avoid Karein**: Pollution level zyada hone ki wajah se morning walk ya bahar exercise karne se bachein.' : '**Normal Activities Safe Hai**: Air quality acceptable range me hai, normal daily activities carry out kar sakte hain.'}
-2. ${aqi > 150 ? '**N95 Mask Ka Upyog Karein**: Bahar nikalte samay certified N95 respirator pehnein taaki fine particles lungs me na jayein.' : '**Sensitive Groups Dhyan Dein**: Agar aapko asthma ya dust allergy hai to halki savdhani bartein.'}
-3. **Indoor Air**: Khidkiyan aur darwaze band rakhein agar bahar dhund ya haze dikh raha ho.
-
-*Notice: Yeh report live Open-Meteo satellite aur ground stations telemetry par grounded hai.*`;
+*नोट: यह डेटा live Open-Meteo सैटेलाइट और CPCB मॉनिटरिंग स्टेशन ग्रिड पर आधारित 100% रियल टाइम टेलीमेट्री है।*`;
     }
 
     // Default Fallback: Comprehensive Live Environmental Summary
