@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Modal, Button, StatusBadge } from '../common';
-import { FiMic, FiMicOff, FiSend, FiMapPin, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
+import { Modal, Button } from '../common';
+import { FiMic, FiMicOff, FiSend, FiMapPin, FiArrowRight } from 'react-icons/fi';
 import { BsStars } from 'react-icons/bs';
 import { aqiApi } from '../../services/api';
 import { useNavigate } from 'react-router-dom';

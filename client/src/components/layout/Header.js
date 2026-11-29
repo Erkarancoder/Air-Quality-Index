@@ -37,7 +37,6 @@ export const Header = ({ onOpenMobile }) => {
 
   // Search Autocomplete state
   const [searchSuggestions, setSearchSuggestions] = useState([]);
-  const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const searchContainerRef = useRef(null);
 
@@ -67,15 +66,12 @@ export const Header = ({ onOpenMobile }) => {
     }
 
     const timer = setTimeout(async () => {
-      setLoadingSuggestions(true);
       try {
         const results = await aqiApi.searchCities(searchVal.trim());
         setSearchSuggestions(results || []);
         setShowDropdown(true);
       } catch (err) {
         setSearchSuggestions([]);
-      } finally {
-        setLoadingSuggestions(false);
       }
     }, 200);
 

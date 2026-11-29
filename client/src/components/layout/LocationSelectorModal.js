@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Modal, Button, StatusBadge } from '../common';
+import React, { useState, useEffect } from 'react';
+import { Modal, Button } from '../common';
 import { FiMapPin, FiSearch, FiCheck, FiArrowRight } from 'react-icons/fi';
 import { aqiApi } from '../../services/api';
 import { useNavigate } from 'react-router-dom';
