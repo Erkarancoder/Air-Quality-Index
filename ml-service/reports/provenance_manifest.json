@@ -1,0 +1,68 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at_utc": "2026-11-25T18:48:47.146765+00:00",
+  "total_files": 5,
+  "target_region": "India / Lucknow (Lat: 26.8467, Lon: 80.9462)",
+  "datasets": [
+    {
+      "dataset_id": "cpcb_city_day",
+      "source": "CPCB / Hugging Face Mirror",
+      "source_url": "https://huggingface.co/datasets/AdityaaXD/AQI-Of-India/resolve/main/city_day.csv",
+      "file_name": "city_day.csv",
+      "local_rel_path": "data\\raw\\cpcb_india\\city_day.csv",
+      "size_bytes": 2574056,
+      "sha256": "0d84b21c3e4878bbad8df362f2ab05f61ad959538dddf5918e714077ed3c1847",
+      "license": "Open Data Commons / CC-BY (CPCB Official Archive)",
+      "retrieved_at_utc": "2026-11-25T18:48:39.191971+00:00",
+      "description": "Daily criteria pollutant averages and official AQI scores for 26 major Indian cities including Lucknow (2015-2020)."
+    },
+    {
+      "dataset_id": "cpcb_station_day",
+      "source": "CPCB / Hugging Face Mirror",
+      "source_url": "https://huggingface.co/datasets/AdityaaXD/AQI-Of-India/resolve/main/station_day.csv",
+      "file_name": "station_day.csv",
+      "local_rel_path": "data\\raw\\cpcb_india\\station_day.csv",
+      "size_bytes": 8634105,
+      "sha256": "f07787eb4c36c53b07763f591ee29fa01fbaa4d18df1a470447d04def79677b9",
+      "license": "Open Data Commons / CC-BY (CPCB Official Archive)",
+      "retrieved_at_utc": "2026-11-25T18:48:40.933524+00:00",
+      "description": "Daily monitoring station level measurements across India including Lucknow stations (Talkatora, Central School, Lalbagh)."
+    },
+    {
+      "dataset_id": "cpcb_stations",
+      "source": "CPCB / Hugging Face Mirror",
+      "source_url": "https://huggingface.co/datasets/AdityaaXD/AQI-Of-India/resolve/main/stations.csv",
+      "file_name": "stations.csv",
+      "local_rel_path": "data\\raw\\cpcb_india\\stations.csv",
+      "size_bytes": 14467,
+      "sha256": "ce2b7081c3e3c89145613eb724d7d2149ef79c6e16f36bb8a835747a673ed410",
+      "license": "Open Data Commons / CC-BY (CPCB Official Archive)",
+      "retrieved_at_utc": "2026-11-25T18:48:41.906995+00:00",
+      "description": "Station metadata directory containing station IDs, station names, city, state, and coordinates."
+    },
+    {
+      "dataset_id": "openmeteo_lucknow_hourly_csv",
+      "source": "Open-Meteo Air Quality Historical API",
+      "source_url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=26.8467&longitude=80.9462",
+      "file_name": "lucknow_hourly_2023_2024.csv",
+      "local_rel_path": "data\\raw\\openmeteo_lucknow\\lucknow_hourly_2023_2024.csv",
+      "size_bytes": 927730,
+      "sha256": "086a8531b9235a1e3315a709f67fddcf081adfe69fee61539c9e4843ac344a26",
+      "license": "CC-BY 4.0 / Open Database License (ODbL)",
+      "retrieved_at_utc": "2026-11-25T18:48:47.138697+00:00",
+      "description": "Continuous hourly measurements of PM2.5, PM10, NO2, SO2, O3, CO, US-AQI for Lucknow (2023-2024)."
+    },
+    {
+      "dataset_id": "openmeteo_lucknow_hourly_json",
+      "source": "Open-Meteo Air Quality Historical API",
+      "source_url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=26.8467&longitude=80.9462",
+      "file_name": "lucknow_hourly_2023_2024.json",
+      "local_rel_path": "data\\raw\\openmeteo_lucknow\\lucknow_hourly_2023_2024.json",
+      "size_bytes": 2068773,
+      "sha256": "f72c11108f86a3ca047bbd79c57919bc160f8eb8c46123ca4b658beca040721c",
+      "license": "CC-BY 4.0 / Open Database License (ODbL)",
+      "retrieved_at_utc": "2026-11-25T18:48:47.146416+00:00",
+      "description": "Raw JSON response with parameter units and coordinate metadata for Lucknow."
+    }
+  ]
+}
